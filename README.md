@@ -175,3 +175,10 @@ pip install -r requirements-dev.txt
 python -m ruff check app.py app tests
 python -m pytest -q
 ```
+
+## Сборка Docker-образа в CI
+
+Workflow [Docker Image CI](.github/workflows/docker-build.yml) собирает образ
+`cloud-catalog:isr262dk-<sha>` через Buildx (без публикации), запускает контейнер
+и проверяет `GET /health`. Типовая ошибка: неверное имя файла в `COPY` —
+сборка падает на шаге Build image с сообщением `not found`.
