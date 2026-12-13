@@ -34,7 +34,7 @@ def services_by_model(model):
 
 @app.get("/health")
 def health():
-    return jsonify(status="error")
+    return jsonify(status="ok")
 
 
 if __name__ == "__main__":
