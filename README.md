@@ -141,3 +141,25 @@ sudo docker run -d --name cloud-app -p 8080:5000 -e APP_TITLE="Мой катал
 Справочные материалы: [модели обслуживания](docs/service-models.md),
 [примеры сервисов](docs/services-examples.md),
 [синтаксис Markdown на GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax).
+
+## Настройка облачного хранилища
+
+Приложение работает с любым S3-совместимым хранилищем (MinIO, Amazon S3 и др.).
+Параметры подключения задаются переменными окружения:
+
+| Переменная | Назначение |
+|---|---|
+| STORAGE_ENDPOINT | адрес хранилища, например http://localhost:9000 |
+| STORAGE_BUCKET | имя bucket |
+| STORAGE_ACCESS_KEY | ключ доступа |
+| STORAGE_SECRET_KEY | секретный ключ |
+| STORAGE_REGION | регион (для MinIO можно us-east-1) |
+
+```bash
+cp .env.example .env        # заполнить своими значениями
+pip install -r requirements.txt
+python app/storage_demo.py  # загрузка, список объектов lab9/, получение обратно
+```
+
+Нельзя публиковать: `.env`, файлы `config/*.env` (кроме example.env), ключи и пароли.
+Перед коммитом проверяйте `git status`.
