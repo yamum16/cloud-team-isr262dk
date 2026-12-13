@@ -1,0 +1,17 @@
+{
+  "IaaS": [
+    "Amazon EC2",
+    "Google Compute Engine",
+    "Azure Virtual Machines"
+  ],
+  "PaaS": [
+    "Google App Engine",
+    "Azure App Service",
+    "AWS Elastic Beanstalk"
+  ],
+  "SaaS": [
+    "Google Workspace",
+    "Microsoft 365",
+    "Zoom"
+  ]
+}

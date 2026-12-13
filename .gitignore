@@ -8,3 +8,15 @@ venv/
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Загруженные обратно тестовые файлы
+uploads/downloaded_*
+
+# Terraform: состояние и провайдеры
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+infra/generated/
