@@ -163,3 +163,15 @@ python app/storage_demo.py  # загрузка, список объектов la
 
 Нельзя публиковать: `.env`, файлы `config/*.env` (кроме example.env), ключи и пароли.
 Перед коммитом проверяйте `git status`.
+
+## Автоматические проверки
+
+При каждом push и Pull Request запускается workflow
+[Project CI](.github/workflows/ci.yml): установка зависимостей, Ruff и pytest
+на Python 3.11 и 3.12. Локально то же самое:
+
+```bash
+pip install -r requirements-dev.txt
+python -m ruff check app.py app tests
+python -m pytest -q
+```
